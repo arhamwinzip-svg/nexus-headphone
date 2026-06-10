@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS PRO — Premium Wireless Headphones</title>
+  <meta name="description" content="Experience engineering perfection. NEXUS PRO wireless headphones — where acoustics meet artistry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #050508;
+      --surface:   #0d0d14;
+      --accent:    #6c63ff;
+      --accent2:   #00d4ff;
+      --accent3:   #ff6b6b;
+      --gold:      #f0c040;
+      --text:      #e8eaf6;
+      --muted:     #6b7280;
+      --glass-bg:  rgba(255,255,255,0.04);
+      --glass-bd:  rgba(255,255,255,0.10);
+      --blur:      24px;
+      --radius:    18px;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NOISE OVERLAY ────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .5;
+    }
+
+    /* ─── SCROLLBAR ────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0a10; }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+    /* ─── LOADER ───────────────────────────────────────── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2.5rem;
+    }
+
+    .loader-bar-track {
+      width: 220px;
+      height: 2px;
+      background: rgba(255,255,255,.08);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      transition: width .1s linear;
+    }
+    .loader-pct {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .15em;
+      color: var(--muted);
+    }
+
+    /* ─── NAV ──────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5,5,8,.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      transition: padding .3s;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: .25em;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta {
+      padding: .55rem 1.6rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 50px;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108,99,255,.5);
+    }
+
+    /* ─── AMBIENT BLOBS ────────────────────────────────── */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .18;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -15%; left: -10%; animation-delay: 0s; }
+    .blob-2 { width: 500px; height: 500px; background: var(--accent2); bottom: -10%; right: -8%; animation-delay: -4s; }
+    .blob-3 { width: 350px; height: 350px; background: var(--accent3); top: 40%; left: 30%; animation-delay: -8s; opacity: .08; }
+
+    @keyframes blobFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, -20px) scale(1.08); }
+    }
+
+    /* ─── HERO INTRO ───────────────────────────────────── */
+    #hero-intro {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .4em;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp .9s .3s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.02em;
+      background: linear-gradient(160deg,
+        #ffffff 0%,
+        var(--accent2) 40%,
+        var(--accent) 70%,
+        var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp .9s .5s ease forwards;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 300;
+      color: rgba(255,255,255,.55);
+      margin-top: 1.5rem;
+      max-width: 540px;
+      letter-spacing: .04em;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp .9s .7s ease forwards;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+      opacity: 0;
+      animation: fadeUp .9s 1.2s ease forwards;
+    }
+    .scroll-cue span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .3em;
+      color: rgba(255,255,255,.3);
+      text-transform: uppercase;
+    }
+    .scroll-mouse {
+      width: 22px; height: 36px;
+      border: 1.5px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-mouse::before {
+      content: '';
+      position: absolute;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 3px; height: 7px;
+      background: var(--accent2);
+      border-radius: 2px;
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      50%       { opacity: .2; transform: translateX(-50%) translateY(6px); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── STICKY CANVAS SECTION ────────────────────────── */
+    #scroll-section {
+      position: relative;
+      /* enough height to create the full scroll journey */
+      height: 700vh;
+    }
+
+    #sticky-container {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Stars background */
+    #stars-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Main frame canvas */
+    #headphone-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* ─── TEXT OVERLAYS ────────────────────────────────── */
+    .text-overlay {
+      position: absolute;
+      z-index: 10;
+      max-width: 340px;
+      opacity: 0;
+      transition: opacity .5s ease, transform .5s ease;
+      pointer-events: none;
+    }
+    .text-overlay.visible {
+      opacity: 1;
+    }
+
+    /* Glassmorphism card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--glass-bd);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.8rem;
+    }
+
+    .overlay-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      margin-bottom: .7rem;
+    }
+    .overlay-tag.purple  { color: var(--accent); }
+    .overlay-tag.cyan    { color: var(--accent2); }
+    .overlay-tag.red     { color: var(--accent3); }
+    .overlay-tag.gold    { color: var(--gold); }
+
+    .overlay-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .overlay-desc {
+      font-size: .8rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,.6);
+      font-weight: 400;
+    }
+
+    .overlay-stat {
+      display: flex;
+      align-items: baseline;
+      gap: .35rem;
+      margin-top: .9rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: .9rem;
+    }
+    .stat-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .stat-unit {
+      font-size: .75rem;
+      color: rgba(255,255,255,.4);
+      font-weight: 500;
+    }
+
+    /* Positions for each overlay */
+    #ov-cushion  { left: 3%;  top: 22%; }
+    #ov-driver   { right: 3%; top: 22%; }
+    #ov-headband { left: 3%;  bottom: 22%; }
+    #ov-battery  { right: 3%; bottom: 22%; }
+    #ov-center   { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.92); }
+    #ov-center.visible { transform: translate(-50%, -50%) scale(1); }
+
+    /* ─── PROGRESS INDICATOR ───────────────────────────── */
+    #progress-ring {
+      position: absolute;
+      top: 2rem;
+      right: 3rem;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+    }
+    .progress-svg { transform: rotate(-90deg); }
+    .progress-track { stroke: rgba(255,255,255,.06); }
+    .progress-fill  {
+      stroke: url(#progressGrad);
+      stroke-linecap: round;
+      stroke-dasharray: 125.66;
+      stroke-dashoffset: 125.66;
+      transition: stroke-dashoffset .1s linear;
+    }
+    .progress-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .6rem;
+      letter-spacing: .15em;
+      color: rgba(255,255,255,.35);
+      text-align: center;
+    }
+
+    /* ─── PHASE INDICATOR ──────────────────────────────── */
+    #phase-indicator {
+      position: absolute;
+      top: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-bd);
+      border-radius: 50px;
+      padding: .5rem 1.2rem;
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    #phase-indicator.visible { opacity: 1; }
+
+    .phase-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      transition: background .4s, transform .4s;
+    }
+    .phase-dot.active {
+      background: var(--accent2);
+      transform: scale(1.4);
+      box-shadow: 0 0 8px var(--accent2);
+    }
+
+    .phase-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      color: rgba(255,255,255,.5);
+      margin-left: .4rem;
+    }
+
+    /* ─── FINAL SECTION ────────────────────────────────── */
+    #final-section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,.12) 0%, transparent 60%);
+    }
+
+    .final-inner {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .final-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .4em;
+      color: var(--accent2);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .final-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      background: linear-gradient(160deg, #fff 0%, var(--accent2) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .final-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: .1em;
+      margin-bottom: 3rem;
+    }
+
+    /* Specs grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 3rem;
+    }
+
+    .spec-cell {
+      background: var(--surface);
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      transition: background .25s;
+    }
+    .spec-cell:hover { background: rgba(108,99,255,.08); }
+
+    .spec-icon {
+      font-size: 1.4rem;
+      margin-bottom: .3rem;
+    }
+
+    .spec-key {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .spec-note {
+      font-size: .72rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* CTA area */
+    .cta-row {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 1rem 2.8rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      border: none;
+      border-radius: 50px;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--gold));
+      border-radius: 50px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(108,99,255,.5);
+    }
+    .btn-primary:hover::before { opacity: 1; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 1rem 2.4rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-bd);
+      border-radius: 50px;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.2);
+      transform: translateY(-3px);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,.05);
+      color: rgba(255,255,255,.25);
+      font-size: .8rem;
+      letter-spacing: .05em;
+    }
+
+    /* ─── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #ov-cushion, #ov-driver, #ov-headband, #ov-battery { display: none; }
+      #ov-center { left: 50%; width: 90%; max-width: 90%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">NEXUS PRO</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-fill"></div>
+    </div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+  </div>
+
+  <!-- AMBIENT BLOBS -->
+  <div class="ambient">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">NEXUS PRO</div>
+    <ul class="nav-links">
+      <li><a href="#scroll-section">Experience</a></li>
+      <li><a href="#final-section">Specs</a></li>
+      <li><a href="#final-section">Buy</a></li>
+    </ul>
+    <button class="nav-cta" id="nav-cta-btn">Order Now →</button>
+  </nav>
+
+  <!-- HERO INTRO -->
+  <section id="hero-intro">
+    <div class="hero-eyebrow">Introducing</div>
+    <h1 class="hero-title">NEXUS PRO</h1>
+    <p class="hero-sub">
+      Engineering perfection suspended in zero gravity.<br/>
+      Scroll to dismantle the future of sound.
+    </p>
+    <div class="scroll-cue">
+      <div class="scroll-mouse"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- SCROLL ANIMATION SECTION -->
+  <section id="scroll-section">
+    <div id="sticky-container">
+
+      <!-- Stars background canvas -->
+      <canvas id="stars-canvas"></canvas>
+
+      <!-- Headphone frame canvas -->
+      <canvas id="headphone-canvas"></canvas>
+
+      <!-- Progress ring -->
+      <div id="progress-ring">
+        <svg class="progress-svg" width="44" height="44" viewBox="0 0 44 44">
+          <defs>
+            <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6c63ff"/>
+              <stop offset="100%" stop-color="#00d4ff"/>
+            </linearGradient>
+          </defs>
+          <circle class="progress-track" cx="22" cy="22" r="20" fill="none" stroke-width="2"/>
+          <circle class="progress-fill" cx="22" cy="22" r="20" fill="none" stroke-width="2" id="prog-circle"/>
+        </svg>
+        <div class="progress-label">SCROLL</div>
+      </div>
+
+      <!-- Phase indicator -->
+      <div id="phase-indicator">
+        <div class="phase-dot" id="phase-0"></div>
+        <div class="phase-dot" id="phase-1"></div>
+        <div class="phase-dot" id="phase-2"></div>
+        <span class="phase-label" id="phase-text">ASSEMBLED</span>
+      </div>
+
+      <!-- TEXT OVERLAYS -->
+      <!-- Ear Cushion -->
+      <div class="text-overlay" id="ov-cushion">
+        <div class="glass-card">
+          <div class="overlay-tag purple">01 / Component</div>
+          <div class="overlay-title">Memory Foam<br/>Ear Cushions</div>
+          <div class="overlay-desc">Cloud-soft 60° protein leather wraps 60mm drivers. Active noise-cancelling adaptive seal — 42 dB isolation.</div>
+          <div class="overlay-stat">
+            <span class="stat-val">42</span>
+            <span class="stat-unit">dB ANC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speaker Driver -->
+      <div class="text-overlay" id="ov-driver">
+        <div class="glass-card">
+          <div class="overlay-tag cyan">02 / Component</div>
+          <div class="overlay-title">60mm Beryllium<br/>Speaker Drivers</div>
+          <div class="overlay-desc">Vapor-deposited beryllium diaphragm with neodymium magnet. Frequency response 3Hz – 40kHz.</div>
+          <div class="overlay-stat">
+            <span class="stat-val">40k</span>
+            <span class="stat-unit">Hz Range</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headband -->
+      <div class="text-overlay" id="ov-headband">
+        <div class="glass-card">
+          <div class="overlay-tag gold">03 / Component</div>
+          <div class="overlay-title">Aerospace-Grade<br/>Titanium Headband</div>
+          <div class="overlay-desc">CNC-machined titanium alloy inner frame. Self-adjusting suspension system with ceramic articulation joints.</div>
+          <div class="overlay-stat">
+            <span class="stat-val">245</span>
+            <span class="stat-unit">g Total Weight</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Battery -->
+      <div class="text-overlay" id="ov-battery">
+        <div class="glass-card">
+          <div class="overlay-tag red">04 / Component</div>
+          <div class="overlay-title">Graphene Battery<br/>& Neural Chip</div>
+          <div class="overlay-desc">Graphene-cell battery with neural DSP for adaptive equalization. 60-hour playback. 10-min charge = 8 hours.</div>
+          <div class="overlay-stat">
+            <span class="stat-val">60</span>
+            <span class="stat-unit">hr Battery Life</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center (fully dismantled) -->
+      <div class="text-overlay" id="ov-center">
+        <div class="glass-card" style="text-align:center;">
+          <div class="overlay-tag cyan" style="text-align:center;">Engineering Perfection</div>
+          <div class="overlay-title" style="font-size:1.2rem;">Every atom,<br/>intentional.</div>
+          <div class="overlay-desc" style="margin-top:.5rem;">47 precision-engineered components. Zero compromises. The most advanced headphone ever created.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL SPECS SECTION -->
+  <section id="final-section">
+    <div class="final-inner">
+      <div class="final-eyebrow">Nexus Pro · 2025 Edition</div>
+      <h2 class="final-title">Engineered to<br/>Perfection</h2>
+      <div class="final-price">Starting at $1,299</div>
+
+      <div class="specs-grid">
+        <div class="spec-cell">
+          <div class="spec-icon">🎵</div>
+          <div class="spec-key">Driver Size</div>
+          <div class="spec-val">60mm</div>
+          <div class="spec-note">Beryllium diaphragm</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-icon">🔊</div>
+          <div class="spec-key">Frequency</div>
+          <div class="spec-val">3–40k</div>
+          <div class="spec-note">Hz response range</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-icon">🔇</div>
+          <div class="spec-key">ANC</div>
+          <div class="spec-val">42 dB</div>
+          <div class="spec-note">Adaptive noise cancel</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-icon">⚡</div>
+          <div class="spec-key">Battery</div>
+          <div class="spec-val">60 hrs</div>
+          <div class="spec-note">Graphene-cell pack</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-icon">⚖️</div>
+          <div class="spec-key">Weight</div>
+          <div class="spec-val">245g</div>
+          <div class="spec-note">Titanium frame</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-icon">📡</div>
+          <div class="spec-key">Wireless</div>
+          <div class="spec-val">BT 5.4</div>
+          <div class="spec-note">Hi-Res Lossless</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-primary" id="buy-btn">
+          <span>Order Now</span>
+          <span>→</span>
+        </button>
+        <button class="btn-secondary" id="learn-btn">
+          <span>▶</span>
+          <span>Watch Film</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 NEXUS AUDIO CORPORATION. All rights reserved.</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  MAIN SCRIPT                                        -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <script>
+  (function () {
+
+    /* ── CONFIG ─────────────────────────────────────── */
+    const TOTAL_FRAMES  = 180;
+    const DISMANTLE_END = 90;   // frames 1-90 = dismantling (0-50% scroll)
+    const REASSEMBLE_ST = 91;   // frames 91-180 = reassembly (50-100% scroll)
+
+    const FRAME_PATH = i =>
+      `public/ezgif-frame-${String(i).padStart(3,'0')}.jpg`;
+
+    /* ── STATE ──────────────────────────────────────── */
+    let frames        = new Array(TOTAL_FRAMES).fill(null);
+    let loadedCount   = 0;
+    let currentFrame  = 0;
+    let raf           = null;
+    let targetFrame   = 0;
+
+    /* ── ELEMENTS ───────────────────────────────────── */
+    const loader      = document.getElementById('loader');
+    const loaderFill  = document.getElementById('loader-fill');
+    const loaderPct   = document.getElementById('loader-pct');
+    const hCanvas     = document.getElementById('headphone-canvas');
+    const hCtx        = hCanvas.getContext('2d');
+    const sCanvas     = document.getElementById('stars-canvas');
+    const sCtx        = sCanvas.getContext('2d');
+    const progCircle  = document.getElementById('prog-circle');
+    const phaseInd    = document.getElementById('phase-indicator');
+    const phaseDots   = [
+      document.getElementById('phase-0'),
+      document.getElementById('phase-1'),
+      document.getElementById('phase-2'),
+    ];
+    const phaseText   = document.getElementById('phase-text');
+
+    const overlays = {
+      cushion:  document.getElementById('ov-cushion'),
+      driver:   document.getElementById('ov-driver'),
+      headband: document.getElementById('ov-headband'),
+      battery:  document.getElementById('ov-battery'),
+      center:   document.getElementById('ov-center'),
+    };
+
+    /* ── STARS ──────────────────────────────────────── */
+    let stars = [];
+
+    function initStars () {
+      const W = sCanvas.width  = window.innerWidth;
+      const H = sCanvas.height = window.innerHeight;
+      stars = [];
+      for (let i = 0; i < 280; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.2 + .1,
+          a: Math.random(),
+          speed: Math.random() * .003 + .001,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function drawStars (t) {
+      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+      stars.forEach(s => {
+        const a = s.a * (.5 + .5 * Math.sin(t * s.speed + s.phase));
+        sCtx.beginPath();
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+        sCtx.fill();
+      });
+    }
+
+    /* ── CANVAS RESIZE ──────────────────────────────── */
+    function resize () {
+      hCanvas.width  = window.innerWidth;
+      hCanvas.height = window.innerHeight;
+      sCanvas.width  = window.innerWidth;
+      sCanvas.height = window.innerHeight;
+      initStars();
+      drawFrame(currentFrame);
+    }
+    window.addEventListener('resize', resize);
+
+    /* ── FRAME DRAWING (sub-frame cross-fade) ──────────── */
+    function drawFrameFloat (floatIdx) {
+      const lo   = Math.floor(floatIdx);
+      const hi   = Math.min(lo + 1, TOTAL_FRAMES - 1);
+      const frac = floatIdx - lo;               // 0..1 blend toward next frame
+
+      const imgLo = frames[lo];
+      if (!imgLo) return;
+      const imgHi = frames[hi];
+
+      const W = hCanvas.width;
+      const H = hCanvas.height;
+
+      hCtx.clearRect(0, 0, W, H);
+
+      /* shared scale helper */
+      function scaledDims (img) {
+        const s = Math.min(W / img.naturalWidth, H / img.naturalHeight) * 1.05;
+        return {
+          iW: img.naturalWidth  * s,
+          iH: img.naturalHeight * s,
+          dx: (W - img.naturalWidth  * s) / 2,
+          dy: (H - img.naturalHeight * s) / 2,
+        };
+      }
+
+      /* draw base frame at full opacity */
+      const dLo = scaledDims(imgLo);
+      hCtx.globalAlpha = 1;
+      hCtx.drawImage(imgLo, dLo.dx, dLo.dy, dLo.iW, dLo.iH);
+
+      /* blend next frame on top using fractional alpha */
+      if (frac > 0.005 && imgHi && imgHi.complete) {
+        const dHi = scaledDims(imgHi);
+        hCtx.globalAlpha = frac;
+        hCtx.drawImage(imgHi, dHi.dx, dHi.dy, dHi.iW, dHi.iH);
+        hCtx.globalAlpha = 1;
+      }
+
+      /* radial vignette */
+      const grad = hCtx.createRadialGradient(W/2, H/2, H * .28, W/2, H/2, H * .85);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,.72)');
+      hCtx.fillStyle = grad;
+      hCtx.fillRect(0, 0, W, H);
+
+      /* bottom fade to background color */
+      const botGrad = hCtx.createLinearGradient(0, H * .7, 0, H);
+      botGrad.addColorStop(0, 'rgba(5,5,8,0)');
+      botGrad.addColorStop(1, 'rgba(5,5,8,.85)');
+      hCtx.fillStyle = botGrad;
+      hCtx.fillRect(0, H * .7, W, H);
+    }
+
+    /* alias used by init/resize before loop starts */
+    function drawFrame (idx) { drawFrameFloat(idx); }
+
+
+    /* ── PRELOAD ────────────────────────────────────── */
+    function preloadFrames () {
+      for (let i = 1; i <= TOTAL_FRAMES; i++) {
+        const img = new Image();
+        const idx  = i - 1; // 0-indexed
+        img.onload = () => {
+          loadedCount++;
+          const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+          loaderFill.style.width = pct + '%';
+          loaderPct.textContent  = pct + '%';
+          if (loadedCount >= TOTAL_FRAMES) onAllLoaded();
+        };
+        img.onerror = () => {
+          loadedCount++;
+          if (loadedCount >= TOTAL_FRAMES) onAllLoaded();
+        };
+        img.src = FRAME_PATH(i);
+        frames[idx] = img;
+      }
+    }
+
+    function onAllLoaded () {
+      resize();
+      drawFrame(0);
+      loader.classList.add('hidden');
+      startLoop();
+    }
+
+    /* ── ANIMATION LOOP ─────────────────────────────── */
+    // currentFrame is now a FLOAT for sub-frame blending
+    let renderDirty = true;
+
+    function loop (t) {
+      raf = requestAnimationFrame(loop);
+
+      /* Smooth lerp: float currentFrame → float targetFrame
+         Using exponential ease-out: each frame closes 22% of gap.          */
+      const diff = targetFrame - currentFrame;
+      if (Math.abs(diff) > 0.02) {
+        currentFrame += diff * 0.22;
+        renderDirty = true;
+      } else if (renderDirty) {
+        currentFrame = targetFrame;   // snap to exact when settled
+        renderDirty = false;
+      }
+
+      if (renderDirty || Math.abs(diff) > 0.02) {
+        drawFrameFloat(currentFrame);
+      }
+
+      drawStars(t);
+    }
+
+    function startLoop () {
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+
+    /* ── SCROLL HANDLER ─────────────────────────────── */
+    function onScroll () {
+      const section  = document.getElementById('scroll-section');
+      const rect     = section.getBoundingClientRect();
+      const total    = section.offsetHeight - window.innerHeight;
+      const scrolled = -rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / total));
+
+      /* map scroll → FLOAT frame index for sub-frame blending */
+      if (progress <= .5) {
+        // 0%→50% scroll = frames 0.0 → 89.0 (dismantling)
+        targetFrame = (progress / .5) * (DISMANTLE_END - 1);
+      } else {
+        // 50%→100% scroll = frames 90.0 → 179.0 (reassembly)
+        const p2 = (progress - .5) / .5;
+        targetFrame = DISMANTLE_END + p2 * (TOTAL_FRAMES - DISMANTLE_END - 1);
+      }
+      targetFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, targetFrame));
+      renderDirty = true;
+
+      /* progress ring */
+      const circ   = 125.66;
+      const offset = circ - progress * circ;
+      progCircle.style.strokeDashoffset = offset;
+
+      /* phase indicator */
+      updatePhase(progress);
+
+      /* overlays */
+      updateOverlays(progress);
+    }
+
+    function updatePhase (p) {
+      if (p > .05) phaseInd.classList.add('visible');
+      else         phaseInd.classList.remove('visible');
+
+      phaseDots.forEach(d => d.classList.remove('active'));
+
+      if (p < .45) {
+        phaseDots[0].classList.add('active');
+        phaseText.textContent = 'DISMANTLING';
+      } else if (p < .55) {
+        phaseDots[1].classList.add('active');
+        phaseText.textContent = 'DISMANTLED';
+      } else {
+        phaseDots[2].classList.add('active');
+        phaseText.textContent = 'REASSEMBLING';
+      }
+    }
+
+    function setOverlay (el, visible) {
+      if (visible) el.classList.add('visible');
+      else         el.classList.remove('visible');
+    }
+
+    function updateOverlays (p) {
+      // Show side overlays during mid-dismantle (20%–48%)
+      setOverlay(overlays.cushion,  p > .20 && p < .48);
+      setOverlay(overlays.driver,   p > .25 && p < .48);
+      setOverlay(overlays.headband, p > .30 && p < .48);
+      setOverlay(overlays.battery,  p > .35 && p < .48);
+      // Show center card at peak dismantle (44%–58%)
+      setOverlay(overlays.center,   p > .44 && p < .58);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ── INIT ───────────────────────────────────────── */
+    initStars();
+    drawStars(0);
+    resize();
+    preloadFrames();
+
+    /* ── BUTTON PULSE ───────────────────────────────── */
+    document.getElementById('buy-btn').addEventListener('click', () => {
+      alert('NEXUS PRO — Pre-order opens Q3 2025');
+    });
+    document.getElementById('learn-btn').addEventListener('click', () => {
+      document.getElementById('scroll-section').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('nav-cta-btn').addEventListener('click', () => {
+      document.getElementById('final-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+  })();
+  </script>
+</body>
+</html>
